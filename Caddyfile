@@ -1,0 +1,40 @@
+{
+	admin off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# These have a hash in their name, so a new version gets a new name.
+	@hashed {
+		path /assets/*
+		file
+	}
+	@pictures {
+		path /scene/* /press/* /partners/* /brand/* *.svg
+		file
+	}
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header @pictures Cache-Control "public, max-age=86400"
+	# The pages, and whatever else is left.
+	header ?Cache-Control "no-cache"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	file_server
+
+	# Unknown addresses show the landing page, still marked as not found.
+	handle_errors {
+		rewrite * /index.html
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	log
+}
