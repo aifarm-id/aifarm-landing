@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="QurbanFest">
+  <path d="M 30.2 43.8 A 16 16 0 1 1 43.8 30.2" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <rect x="41" y="41" width="17" height="17" rx="6" fill="#ffffff"/>
+  <text x="72" y="45" fill="#ffffff" font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.03em">QurbanFest</text>
+</svg>

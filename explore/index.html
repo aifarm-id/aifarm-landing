@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Indonesian, as link previews read this before any script runs. The page
+         sets it again from src/i18n/explore.*.ts in the visitor's language. -->
+    <title>Jelajahi peternakan | Aifarm</title>
+    <meta
+      name="description"
+      content="Jelajahi peternakan kambing perah 3D di Yogyakarta: scan ear tag, lihat tangki susu dan kebun jagung, dan cari tahu bagaimana Aifarm, Aifarm Grow, dan QurbanFest saling terhubung."
+    />
+    <!-- The card WhatsApp and social media show for a shared link. They need
+         full addresses. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aifarm" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://aifarm.id/explore/" />
+    <meta property="og:title" content="Jelajahi peternakan | Aifarm" />
+    <meta
+      property="og:description"
+      content="Jelajahi peternakan kambing perah 3D di Yogyakarta: scan ear tag, lihat tangki susu dan kebun jagung, dan cari tahu bagaimana Aifarm, Aifarm Grow, dan QurbanFest saling terhubung."
+    />
+    <meta property="og:image" content="https://aifarm.id/scene/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Kambing, tangki susu, dan kebun jagung di depan Gunung Merapi"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Fades between the pages. Inline, as a linked stylesheet comes too late. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem("aifarm-theme")
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          if (dark) document.documentElement.classList.add("dark")
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/explore/main.tsx"></script>
+  </body>
+</html>
